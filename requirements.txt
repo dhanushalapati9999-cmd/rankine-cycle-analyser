@@ -1,0 +1,7 @@
+# Tested with the versions in requirements-lock.txt (Python 3.13).
+CoolProp>=8.1,<9
+numpy>=2.0
+plotly>=7.0,<8
+streamlit>=1.68,<2
+pandas>=2.2
+pytest>=8.0
