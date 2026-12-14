@@ -51,4 +51,8 @@ def _build_cases(heater_model):
 
 
 OPEN_CASES = _build_cases(OPEN_HEATERS)
-ALL_CASES = dict(OPEN_CASES)
+CLOSED_CASES = {name: inputs for name, inputs in _build_cases(CLOSED_HEATERS).items()
+                if inputs.n_heaters > 0}
+
+ALL_CASES = {f"open: {name}": inputs for name, inputs in OPEN_CASES.items()}
+ALL_CASES.update({f"closed: {name}": inputs for name, inputs in CLOSED_CASES.items()})
