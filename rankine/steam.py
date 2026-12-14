@@ -123,8 +123,8 @@ def saturation_pressure(T_c: float) -> float:
     """Boiling pressure (bar) at a temperature below the critical temperature."""
     if T_c >= CRITICAL_TEMPERATURE_C:
         raise ValueError(
-            f"No saturation pressure at {T_c:.1f} degC: it is above the critical "
-            f"temperature ({CRITICAL_TEMPERATURE_C} degC)."
+            f"No saturation pressure at {T_c:.1f} °C: it is above the critical "
+            f"temperature ({CRITICAL_TEMPERATURE_C} °C)."
         )
     p_pa = PropsSI("P", "T", T_c + KELVIN_OFFSET, "Q", 0, _COOLPROP_FLUID[_active_backend])
     return p_pa / PA_PER_BAR

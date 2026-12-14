@@ -110,9 +110,9 @@ def expansion_line(inputs: CycleInputs, heater_pressures: List[float]) -> List[E
             hot_reheat = steam.state_pT(pressure, inputs.reheat_temp_c)
             if hot_reheat.h <= current.h:
                 raise InputError(
-                    f"Reheat temperature ({inputs.reheat_temp_c:.1f} degC) is not above the "
+                    f"Reheat temperature ({inputs.reheat_temp_c:.1f} °C) is not above the "
                     f"temperature of the steam leaving the high-pressure turbine "
-                    f"({current.T:.1f} degC), so the reheater would add no heat."
+                    f"({current.T:.1f} °C), so the reheater would add no heat."
                 )
             current = hot_reheat
             points.append(ExpansionPoint(HOT_REHEAT, current, None))

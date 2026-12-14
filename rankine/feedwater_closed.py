@@ -221,7 +221,7 @@ def _balance_closed_heaters(numbers_top_down: List[int], water_flow: float,
         if heat_to_water <= 0.0:
             raise InputError(
                 f"Heater {number} would not heat the feedwater: the water already arrives "
-                f"at {feedwater_in[number].T:.1f} degC. Use fewer heaters or a higher final "
+                f"at {feedwater_in[number].T:.1f} °C. Use fewer heaters or a higher final "
                 "feedwater temperature."
             )
         # The cascaded drain enters at the enthalpy it left the heater above with

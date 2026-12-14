@@ -67,8 +67,8 @@ def feedwater_outlet_temps(inputs: CycleInputs) -> List[float]:
     T_final = final_feedwater_temp(inputs)
     if T_final <= T_cond:
         raise InputError(
-            f"Final feedwater temperature ({T_final:.1f} degC) must be above the "
-            f"condenser temperature ({T_cond:.1f} degC)."
+            f"Final feedwater temperature ({T_final:.1f} °C) must be above the "
+            f"condenser temperature ({T_cond:.1f} °C)."
         )
     rise_per_heater = (T_final - T_cond) / n
     return [T_cond + i * rise_per_heater for i in range(1, n + 1)]
@@ -115,9 +115,9 @@ def _pressures_from_temperature_rule(inputs: CycleInputs) -> List[float]:
         T_saturation = T_out + inputs.ttd_c if is_closed else T_out
         if T_saturation > MAX_FEEDWATER_SATURATION_TEMP_C:
             raise InputError(
-                f"Heater {number} would need steam condensing at {T_saturation:.1f} degC, "
+                f"Heater {number} would need steam condensing at {T_saturation:.1f} °C, "
                 f"too close to the critical temperature. Lower the final feedwater "
-                f"temperature (limit about {MAX_FEEDWATER_SATURATION_TEMP_C:.0f} degC)."
+                f"temperature (limit about {MAX_FEEDWATER_SATURATION_TEMP_C:.0f} °C)."
             )
         pressures.append(steam.saturation_pressure(T_saturation))
     return pressures

@@ -99,7 +99,7 @@ def _check_main_steam(inputs: CycleInputs) -> None:
     T_main = inputs.main_steam_temp_c
     if T_main > MAX_STEAM_TEMPERATURE_C:
         raise InputError(
-            f"Main-steam temperature must not exceed {MAX_STEAM_TEMPERATURE_C:.0f} degC."
+            f"Main-steam temperature must not exceed {MAX_STEAM_TEMPERATURE_C:.0f} °C."
         )
     if p_boiler < steam.CRITICAL_PRESSURE_BAR:
         # Below the critical pressure the steam must be hotter than its boiling
@@ -107,15 +107,15 @@ def _check_main_steam(inputs: CycleInputs) -> None:
         T_sat = steam.saturation_temperature(p_boiler)
         if T_main <= T_sat:
             raise InputError(
-                f"Main-steam temperature ({T_main:.1f} degC) must be above the "
-                f"saturation temperature at {p_boiler:g} bar ({T_sat:.1f} degC). "
+                f"Main-steam temperature ({T_main:.1f} °C) must be above the "
+                f"saturation temperature at {p_boiler:g} bar ({T_sat:.1f} °C). "
                 "For a saturated-steam cycle, enter a temperature slightly above saturation."
             )
     elif T_main <= steam.CRITICAL_TEMPERATURE_C:
         raise InputError(
             f"At a supercritical boiler pressure ({p_boiler:g} bar) the main-steam "
             f"temperature must be above the critical temperature "
-            f"({steam.CRITICAL_TEMPERATURE_C:.1f} degC)."
+            f"({steam.CRITICAL_TEMPERATURE_C:.1f} °C)."
         )
 
 
@@ -134,7 +134,7 @@ def _check_heater_settings(inputs: CycleInputs) -> None:
     if inputs.heater_model not in (OPEN_HEATERS, CLOSED_HEATERS):
         raise InputError(f"Unknown heater model: {inputs.heater_model!r}.")
     if not 0.0 <= inputs.ttd_c <= 20.0:
-        raise InputError("Terminal temperature difference must be between 0 and 20 degC.")
+        raise InputError("Terminal temperature difference must be between 0 and 20 °C.")
 
 
 def _check_reheat(inputs: CycleInputs) -> None:
@@ -154,14 +154,14 @@ def _check_reheat(inputs: CycleInputs) -> None:
         )
     if T_reheat > MAX_STEAM_TEMPERATURE_C:
         raise InputError(
-            f"Reheat temperature must not exceed {MAX_STEAM_TEMPERATURE_C:.0f} degC."
+            f"Reheat temperature must not exceed {MAX_STEAM_TEMPERATURE_C:.0f} °C."
         )
     if p_reheat < steam.CRITICAL_PRESSURE_BAR:
         T_sat = steam.saturation_temperature(p_reheat)
         if T_reheat <= T_sat:
             raise InputError(
-                f"Reheat temperature ({T_reheat:.1f} degC) must be above the saturation "
-                f"temperature at the reheat pressure ({T_sat:.1f} degC at {p_reheat:g} bar)."
+                f"Reheat temperature ({T_reheat:.1f} °C) must be above the saturation "
+                f"temperature at the reheat pressure ({T_sat:.1f} °C at {p_reheat:g} bar)."
             )
     elif T_reheat <= steam.CRITICAL_TEMPERATURE_C:
         raise InputError("Reheat temperature must be above the critical temperature.")
