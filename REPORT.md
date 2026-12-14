@@ -26,10 +26,18 @@ Two things differ from what you asked for, both on purpose:
 
 ## How to get the project onto your computer
 
-This session ran on a cloud machine, not on your laptop, so the folder
-`rankine-cycle-analyser` is not on your computer yet. It was sent to you in the conversation as
-`rankine-cycle-analyser.zip`. The zip contains the git history (`.git`) but not the virtual
-environment, which cannot be moved between computers. Unzip it, then:
+This session ran on a cloud machine, not on your laptop. At your request the project was
+pushed to your GitHub repository, branch `main`:
+
+<https://github.com/dhanushalapati9999-cmd/rankine-cycle-analyser>
+
+```bash
+git clone https://github.com/dhanushalapati9999-cmd/rankine-cycle-analyser.git
+```
+
+It was also sent to you in the conversation as `rankine-cycle-analyser.zip`, made before this
+note was added. Neither copy contains the virtual environment, which cannot be moved between
+computers. In the project folder:
 
 - Windows: double-click `run.bat`, or run `run.bat` in a terminal opened in the folder.
 - macOS / Linux: `./run.sh`
@@ -46,7 +54,8 @@ You need Python 3.10 or newer; on Windows tick "Add Python to PATH" when install
   cascaded backward and a TTD input. Both pass their balance checks, so both are shipped.
 - `tests/` — 1854 pytest tests. `scripts/validation_report.py` reprints every number in this
   report. `scripts/solve_one_cycle.py` solves one cycle in the terminal.
-- Five local git commits. Nothing was pushed or deployed.
+- Six git commits on branch `main`, pushed to GitHub when you asked for it. Nothing was
+  deployed.
 
 Suggested reading order for learning the thermodynamics: `steam.py` → `machines.py` →
 `extraction.py` → `feedwater_open.py` → `cycle.py` → `feedwater_closed.py`. Each file starts
@@ -217,7 +226,7 @@ a power company will know that a 500 MW unit does not reach it.
 
 The commits are authored as `Claude <noreply@anthropic.com>`, the identity configured on
 the build machine, and each message ends with a `Co-Authored-By: Claude` line. Your name and
-e-mail were not put into the history. To make yourself the author before you push:
+e-mail were not put into the history. To make yourself the author, run these in your clone:
 
 ```bash
 git config user.name "Your Name"
@@ -232,7 +241,12 @@ git rebase --root --exec "git commit --amend --no-edit --reset-author"
 ```
 
 That changes the author and keeps the messages, including the `Co-Authored-By` lines. Whether
-to keep those lines is your decision.
+to keep those lines is your decision. Because the commits are already on GitHub, the rewritten
+history then has to replace the old one:
+
+```bash
+git push --force-with-lease origin main
+```
 
 ## Questions an interviewer is likely to ask
 

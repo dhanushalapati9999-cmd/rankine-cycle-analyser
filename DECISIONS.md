@@ -172,6 +172,9 @@ pump), `feedwater_open.py`, `feedwater_closed.py`, `cycle.py` (solver and perfor
 
 ## 13. Git
 
-Local repository, nothing pushed. Commits were made with the identity configured in the
-build environment (`Claude <noreply@anthropic.com>`) and end with a `Co-Authored-By` line.
-REPORT.md explains how to change the author before you push, if you want to.
+The repository was built locally and not pushed, as the brief asked. Later you asked for it to
+be pushed, so branch `main` is on GitHub at
+<https://github.com/dhanushalapati9999-cmd/rankine-cycle-analyser>. Nothing was deployed.
+Commits were made with the identity configured in the build environment
+(`Claude <noreply@anthropic.com>`) and end with a `Co-Authored-By` line. REPORT.md explains
+how to change the author, if you want to.
