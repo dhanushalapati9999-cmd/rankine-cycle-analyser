@@ -16,7 +16,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import CoolProp  # noqa: E402
 
-from rankine import OPEN_HEATERS, CycleInputs, solve_cycle, steam  # noqa: E402
+import numpy as np  # noqa: E402
+
+from rankine import OPEN_HEATERS, CycleInputs, solve_cycle, steam, sweeps  # noqa: E402
 from rankine.plant import estimate_plant  # noqa: E402
 from rankine.presets import PRESETS  # noqa: E402
 from tests.textbook_data import EXAMPLES, compare  # noqa: E402
@@ -119,10 +121,62 @@ def backend_comparison() -> None:
     print()
 
 
+def best_reheat_pressure(inputs: CycleInputs, pressures) -> sweeps.SweepPoint:
+    """The point of highest efficiency when only the reheat pressure is varied."""
+    points = sweeps.sweep(inputs, "reheat_pressure_bar", pressures)
+    return max(points, key=lambda point: point.efficiency)
+
+
+def model_behaviour() -> None:
+    print("## Model behaviour quoted in the documents\n")
+
+    # Ideal reheat cycle without feedwater heating, at the 500 MW steam conditions.
+    ideal = CycleInputs(166.7, 537.0, 0.10, reheat=True, reheat_pressure_bar=39.7,
+                        reheat_temp_c=537.0)
+    best = best_reheat_pressure(ideal, np.linspace(30.0, 55.0, 251))
+    print(f"Ideal reheat cycle, no heaters: best reheat pressure {best.value:.1f} bar = "
+          f"{best.value / ideal.boiler_pressure_bar:.3f} x boiler pressure\n")
+
+    print("| Preset | Reheat pressure used | Efficiency | Model's best reheat pressure | "
+          "Efficiency there |")
+    print("|---|---:|---:|---:|---:|")
+    for name in ("500 MW subcritical (typical)", "660 MW supercritical (typical)"):
+        _, preset, _ = PRESETS[name]
+        best = best_reheat_pressure(preset, sweeps.reheat_pressure_values(preset))
+        print(f"| {name} | {preset.reheat_pressure_bar:.1f} bar | "
+              f"{100 * solve_cycle(preset).efficiency:.2f} % | {best.value:.0f} bar | "
+              f"{100 * best.efficiency:.2f} % |")
+
+    _, preset, _ = PRESETS["500 MW subcritical (typical)"]
+    print("\nEffect of the terminal temperature difference (500 MW preset):\n")
+    print("| TTD (degC) | Efficiency |")
+    print("|---:|---:|")
+    for ttd in (0.0, 3.0, 6.0):
+        result = solve_cycle(dataclasses.replace(preset, ttd_c=ttd))
+        print(f"| {ttd:.0f} | {100 * result.efficiency:.3f} % |")
+
+    print("\nGain from each added heater, in percentage points (170 kg/cm2, 537/537 degC, "
+          "turbine 0.88, pump 0.80, open heaters, automatic feedwater temperature):\n")
+    print("| Heaters | Without reheat | With reheat at 39.7 bar |")
+    print("|---:|---:|---:|")
+    plain = CycleInputs(166.7, 537.0, 0.10, turbine_efficiency=0.88, pump_efficiency=0.80)
+    with_reheat = dataclasses.replace(plain, reheat=True, reheat_pressure_bar=39.7,
+                                      reheat_temp_c=537.0)
+    previous = None
+    for n_heaters in range(9):
+        now = [100 * solve_cycle(dataclasses.replace(inputs, n_heaters=n_heaters)).efficiency
+               for inputs in (plain, with_reheat)]
+        if previous is not None:
+            print(f"| {n_heaters} | {now[0] - previous[0]:+.2f} | {now[1] - previous[1]:+.2f} |")
+        previous = now
+    print()
+
+
 if __name__ == "__main__":
     print(f"CoolProp {CoolProp.__version__}, default formulation: "
           f"{steam.BACKEND_DESCRIPTION[steam.get_backend()]}\n")
     textbook_tables()
     preset_table()
     resume_numbers()
+    model_behaviour()
     backend_comparison()
